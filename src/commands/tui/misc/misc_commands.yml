@@ -110,3 +110,8 @@ commands:
     help: A beautiful terminal UI for exploring and managing your Homebrew packages with ease
     dependencies:
       brew-explorer: See 'https://github.com/cosmincatalin/brew-explorer'
+
+  - name: man
+    help: A Universal TUI Manual Viewer for CLI Tools (mandible)
+    dependencies:
+      mandible: See 'https://github.com/AS-FOSS/mandible'
