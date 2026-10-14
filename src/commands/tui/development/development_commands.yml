@@ -108,3 +108,8 @@ commands:
     help: Keyboard-first terminal UI for Argo CD. Browse apps, scope by clusters/namespaces/projects, stream live resource status, trigger syncs, inspect diffs, and roll back safely — all without leaving your terminal. (argonaut)
     dependencies:
       argonaut: See 'https://github.com/darksworm/argonaut'
+
+  - name: jira-tui
+    help: A terminal UI for Jira (jiratui)
+    dependencies:
+      jiratui: See 'https://github.com/whyisdifficult/jiratui'
