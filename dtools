@@ -42376,7 +42376,7 @@ dtools_record_shell_completion() {
 }
 
 initialize() {
-	declare -g version="1.0.0"
+	declare -g version="2.0.0"
 	set -e
 
 }
