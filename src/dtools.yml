@@ -1,6 +1,6 @@
 name: dtools
 help: A CLI tool to manage all personal dev tools
-version: 1.0.0
+version: 2.0.0
 
 commands:
   - name: completions
