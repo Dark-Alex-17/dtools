@@ -39,7 +39,8 @@ commands:
         help: The time to start tailing the log group from
         validate: relative_since_time_format
         completions:
-          - $(for e in s m h d w; do echo "${2//[!0-9]/}${e}"; done)
+          dynamic:
+            - for e in s m h d w; do echo "${completion_current//[!0-9]/}${e}"; done
       - long: --verbose
         short: -v
         help: Show verbose log output

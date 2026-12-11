@@ -14,13 +14,15 @@ commands:
         arg: output
         required: true
         completions:
-          - <file>
+          options:
+            - files
       - long: --key-output
         help: The output file to write the key to
         arg: key_output
         required: true
         completions:
-          - <file>
+          options:
+            - files
       - long: --hostname
         help: The hostname that the certificate should be created to work with
         default: localhost
@@ -29,7 +31,8 @@ commands:
         help: Output a pfx file as well
         arg: pfx_output
         completions:
-          - <file>
+          options:
+            - files
         default: 'false'
     examples:
       - dtools network generate-self-signed-certificate --output /etc/dtools/test.csr --key-output /etc/dtools/test.key
@@ -66,7 +69,8 @@ commands:
         default: /etc/devtools/dtools.pem
         arg: ssl_certificate
         completions:
-          - <file>
+          options:
+            - files
 
   - name: tcp-proxy
     help: Proxy all TCP traffic with simpleproxy (Debian-based systems only)
@@ -143,8 +147,9 @@ commands:
         arg: script_file
         help: The script file to run on all intercepted requests (defaults to simply logging out method, url, headers, and body)
         completions:
-          - <file>
-          - <directory>
+          options:
+            - files
+            - directories
         validate: file_exists
     examples:
       - |-
@@ -177,7 +182,8 @@ commands:
         arg: output_directory
         default: '/output'
         completions:
-          - <directory>
+          options:
+            - directories
       - long: --limit
         help: Limit capture to at most <limit> URLs
         arg: limit
@@ -235,7 +241,8 @@ commands:
         arg: output_directory
         default: '/output'
         completions:
-          - <directory>
+          options:
+            - directories
       - long: --limit
         help: Limit capture to at most <limit> URLs
         arg: limit
@@ -317,7 +324,8 @@ commands:
           Defaults to `/usr/local/share/ca-certificates`.
         arg: output
         completions:
-          - <file>
+          options:
+            - files
         conflicts: [--view-only]
         default: /usr/local/share/ca-certificates
       - long: --filename

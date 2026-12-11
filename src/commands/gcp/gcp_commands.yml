@@ -31,12 +31,13 @@ commands:
 
   - name: project
     help: Change GCP project
-    completions:
-      - $(gcloud projects list | awk 'NR > 1 {print $1}')
     args:
       - name: project
         required: true
         help: The GCP project to use
+        completions:
+          dynamic:
+            - gcloud projects list | awk 'NR > 1 {print $1}'
     examples:
       - dtools gcp project lab
 

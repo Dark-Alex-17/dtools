@@ -61,3 +61,4 @@ usage_colors:
   arg: blue
   flag: magenta
   environment_variable: cyan
+completions: full

@@ -27,3 +27,8 @@ commands:
     help: Jupyter Notebook in your terminal. (euporie-notebook, euporie-preview, and euporie-console)
     dependencies:
       euporie-notebook: See 'https://euporie.readthedocs.io/en/latest/'
+
+  - name: grafana
+    help: A Grafana Dashboard viewer TUI
+    dependencies:
+      g5a: See 'https://github.com/gengwg/g5a'

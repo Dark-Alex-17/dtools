@@ -7,12 +7,13 @@ commands:
     help: Visual jq query editor
     dependencies:
       jqp: See 'https://github.com/noahgorstein/jqp'
-    completions:
-      - <file>
     args:
       - name: json_file
         required: true
         help: The JSON file to perform jq queries against
+        completions:
+          options:
+            - files
     examples:
       - dtools tui sandbox jqp ~/test.json
 

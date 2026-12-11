@@ -12,6 +12,10 @@ commands:
       - name: file
         required: true
         help: The file to convert
+        completions:
+          options:
+            - files
+            - directories
     flags:
       - long: --source-format
         help: The format of the source file
@@ -29,11 +33,9 @@ commands:
         arg: output_file
         help: The output file with the extension (defaults to <working_directory>/<file>.$<target_format>)
         completions:
-          - <file>
-          - <directory>
-    completions:
-      - <file>
-      - <directory>
+          options:
+            - files
+            - directories
 
   - name: merge-pdf
     help: Merge a list of PDFs into a single PDF file
@@ -43,6 +45,10 @@ commands:
       - name: output-file
         help: The name of the output PDF file name
         required: true
+        completions:
+          options:
+            - files
+            - directories
     flags:
       - long: --input-file
         short: -i
@@ -50,11 +56,9 @@ commands:
         help: An input file to merge into a single PDF
         repeatable: true
         completions:
-          - <file>
-          - <directory>
-    completions:
-      - <file>
-      - <directory>
+          options:
+            - files
+            - directories
 
   - name: decrypt-pdf
     help: Decrypt a PDF so it can be manipulated via CLI tools
@@ -64,14 +68,16 @@ commands:
       - name: input-file
         help: The PDF you wish to decrypt
         required: true
+        completions:
+          options:
+            - files
+            - directories
     flags:
       - long: --output-file
         arg: output_file
         required: true
         help: The name of the output decrypted PDF file
         completions:
-          - <file>
-          - <directory>
-    completions:
-      - <file>
-      - <directory>
+          options:
+            - files
+            - directories

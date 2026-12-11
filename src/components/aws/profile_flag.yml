@@ -4,4 +4,5 @@ arg: profile
 help: The AWS profile to use
 validate: aws_profile_exists
 completions:
-  - $(awk '/\[profile*/ { print substr($2, 1, length($2)-1);}' ~/.aws/config)
+  dynamic:
+    - awk '/\[profile*/ { print substr($2, 1, length($2)-1);}' ~/.aws/config

@@ -62,7 +62,8 @@ commands:
         default: '-'
         help: File with data to plot
         completions:
-          - <file>
+          options:
+            - files
       - long: --type
         short: -t
         arg: type
@@ -138,12 +139,13 @@ commands:
     group: Miscellaneous
     dependencies:
       grip: Install with 'python3 -m pip install grip'
-    completions:
-      - <file>
     args:
       - name: file
         help: The markdown file to view
         required: true
+        completions:
+          options:
+            - files
 
   - name: start-simple-server
     help: Starts a simple server using netcat
@@ -192,6 +194,10 @@ commands:
       - name: item
         help: The file or directory to create an in-place backup of.
         required: true
+        completions:
+          options:
+            - files
+            - directories
     flags:
       - long: --move
         help: Instead of copying a file or directory to create a backup, move the directory entirely so the original no longer exists
@@ -199,11 +205,9 @@ commands:
         arg: backup-dest
         help: Specify a destination directory for the backed up file or directory to be placed in
         completions:
-          - <directory>
+          options:
+            - directories
         validate: directory_exists
-    completions:
-      - <file>
-      - <directory>
 
   - name: generate-password
     help: Randomly generate a secure password
@@ -225,9 +229,10 @@ commands:
       - name: sound
         help: The mp3 sound file to play
         required: true
-    completions:
-      - <file>
-      - <directory>
+        completions:
+          options:
+            - files
+            - directories
 
   - name: random-int
     help: Generate a random integer in the given range
@@ -267,6 +272,10 @@ commands:
       - name: output_file
         help: The output gif file to create (do not include '.gif' in the filename)
         required: true
+        completions:
+          options:
+            - files
+            - directories
     flags:
       - long: --speed
         arg: speed
@@ -274,6 +283,3 @@ commands:
         default: '1'
       - long: --no-conversion
         help: Do not convert the finished asciinema recording to a gif (keep it as an asciinema file)
-    completions:
-      - <file>
-      - <directory>

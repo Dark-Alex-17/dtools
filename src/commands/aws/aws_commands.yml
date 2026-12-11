@@ -43,21 +43,23 @@ commands:
         help: The AWS service to open the console to
         arg: service
         completions:
-          - >-
-            $(python -c $'import boto3\nfor service in boto3.Session().get_available_services(): print(service)' | grep -v 'codestar\|honeycode\|mobile\|worklink')
+          dynamic:
+            - >-
+              python -c $'import boto3\nfor service in boto3.Session().get_available_services(): print(service)' | grep -v 'codestar\|honeycode\|mobile\|worklink'
 
   - name: shell
     help: Drop into an interactive AWS CLI shell with auto-completion
 
   - name: profile
     help: Change AWS profile
-    completions:
-      - $(cat ~/.aws/config | awk '/\[profile*/ { print substr($2, 1, length($2)-1); }')
     args:
       - name: profile
         required: true
         help: The AWS profile to use, corresponding profiles in your ~/.aws/config
         validate: aws_profile_exists
+        completions:
+          dynamic:
+            - cat ~/.aws/config | awk '/\[profile*/ { print substr($2, 1, length($2)-1); }'
     examples:
       - dtools aws profile prod
 

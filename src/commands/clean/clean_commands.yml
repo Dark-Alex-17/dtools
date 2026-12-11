@@ -26,11 +26,12 @@ commands:
 
   - name: build-caches
     help: Clean all build caches
-    completions:
-      - <directory>
     args:
       - name: code-directory
         required: true
         help: The base directory for all of your code repositories to recursively clean build caches from
+        completions:
+          options:
+            - directories
     examples:
       - dtools clean build-caches ~/code

@@ -29,6 +29,7 @@ commands:
         required: true
         help: The inventory file/playbook file that the variable lives in
         completions:
-          - <file>
+          options:
+            - files
     examples:
       - dtools ansible decrypt-variable -v some_variable -f inventories/local/group_vars/local.yml

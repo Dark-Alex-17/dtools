@@ -33,7 +33,8 @@ commands:
         help: Specify the persistence directory ($HOME/.db/postgres/<DIR>) to load/wipe the DB from
         default: 'default'
         completions:
-          - $(ls -1 $HOME/.db/postgres/)
+          dynamic:
+            - ls -1 $HOME/.db/postgres/
 
       - long: --dump-to-dbml
         help: Dumps the persistent DB into DBML to be imported into dbdiagram.io
@@ -84,7 +85,8 @@ commands:
         help: Specify the persistence directory ($HOME/.db/mysql/<DIR>) to load/wipe the DB from
         default: 'default'
         completions:
-          - $(ls -1 $HOME/.db/mysql/)
+          dynamic:
+            - ls -1 $HOME/.db/mysql/
 
       - long: --dump
         help: Dump the persistent DB into a single large SQL script

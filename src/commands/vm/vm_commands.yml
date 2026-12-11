@@ -16,7 +16,8 @@ commands:
           Defaults to the version (e.g. $HOME/.vm/windows/11)
         needs: [--persistent]
         completions:
-          - $(ls -1 $HOME/.vm/windows/)
+          dynamic:
+            - ls -1 $HOME/.vm/windows/
       - long: --persistent
         help: Persist the VM data to disk (persists to $HOME/.vm/windows)
       - long: --wipe-persistent-data
@@ -41,13 +42,15 @@ commands:
         arg: share_directory
         default: '.'
         completions:
-          - <directory>
+          options:
+            - directories
       - long: --usb
         help: The USB device to mount into the VM (e.g. '/dev/sde')
         arg: usb
         validate: device_exists
         completions:
-          - <directory>
+          options:
+            - directories
       - long: --version
         help: The version of Windows to start
         arg: version
@@ -86,7 +89,8 @@ commands:
           Defaults to the image (e.g. $HOME/.vm/linux/ubuntu)
         needs: [--persistent]
         completions:
-          - $(ls -1 $HOME/.vm/linux/)
+          dynamic:
+            - ls -1 $HOME/.vm/linux/
       - long: --persistent
         help: Persist the VM data to disk (persists to $HOME/.vm/linux)
       - long: --wipe-persistent-data
@@ -127,13 +131,15 @@ commands:
         arg: share_directory
         default: '.'
         completions:
-          - <directory>
+          options:
+            - directories
       - long: --usb
         help: The USB device to mount into the VM (e.g. '/dev/sde')
         arg: usb
         validate: device_exists
         completions:
-          - <directory>
+          options:
+            - directories
       - long: --dist
         help: The Linux distribution to start
         arg: distribution
@@ -191,7 +197,8 @@ commands:
           Defaults to the version (e.g. $HOME/.vm/mac/15)
         needs: [--persistent]
         completions:
-          - $(ls -1 $HOME/.vm/mac/)
+          dynamic:
+            - ls -1 $HOME/.vm/mac/
       - long: --persistent
         help: Persist the VM data to disk (persists to $HOME/.vm/mac)
       - long: --wipe-persistent-data
@@ -216,13 +223,15 @@ commands:
         arg: share_directory
         default: '.'
         completions:
-          - <directory>
+          options:
+            - directories
       - long: --usb
         help: The USB device to mount into the VM (e.g. '/dev/sde')
         arg: usb
         validate: device_exists
         completions:
-          - <directory>
+          options:
+            - directories
       - long: --version
         help: The version of MacOS to start
         arg: version

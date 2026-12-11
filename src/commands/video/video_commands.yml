@@ -13,8 +13,9 @@ commands:
       - name: video_file
         help: The video file to rip audio from
         required: true
-    completions:
-      - <file>
+        completions:
+          options:
+            - files
     flags:
       - long: --title
         help: >-
@@ -26,7 +27,8 @@ commands:
         help: The name of the output file (excluding the file extension).
         arg: output_file
         completions:
-          - <directory>
+          options:
+            - directories
         required: true
 
   - name: youtube
@@ -53,6 +55,9 @@ commands:
       - name: video_file
         help: The video file to detect scenes in and to split into separate video files
         required: true
+        completions:
+          options:
+            - files
     flags:
       - long: --content-threshold
         help: The threshold for content detection
@@ -66,8 +71,6 @@ commands:
         help: The duration in seconds that a video file must be in order to be kept after splitting
         default: "8"
         arg: keep_duration
-    completions:
-      - <file>
     examples:
       - dtools split-scenes file.mp4 --content-threshold 132 --fade-threshold 2
       - dtools split-scenes file.mp4 --content-threshold 130 --fade-threshold 5
@@ -82,8 +85,9 @@ commands:
       - name: video_file
         help: The video file to get the duration of
         required: true
-    completions:
-      - <file>
+        completions:
+          options:
+            - files
 
   - name: boost-audio
     help: Boost the audio of the specified video file
@@ -93,8 +97,9 @@ commands:
       - name: video_file
         help: The video file whose audio you want to boost
         required: true
-    completions:
-      - <file>
+        completions:
+          options:
+            - files
     flags:
       - long: --multiplier
         help: The amount to multiply the audio value by

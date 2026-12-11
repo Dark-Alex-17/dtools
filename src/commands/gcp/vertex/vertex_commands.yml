@@ -86,7 +86,8 @@ commands:
         arg: file
         help: The JSON file to query the model with
         completions:
-          - <file>
+          options:
+            - files
       - long: --endpoint-name
         short: -e
         arg: endpoint_name
